@@ -1,0 +1,59 @@
+{
+  "name": "@alsocoder/apna-crud",
+  "version": "0.1.0",
+  "description": "Auto CRUD pages using ApnaTable, ApnaForm, ApnaModal, and ApnaToast.",
+  "license": "MIT",
+  "author": "Also Coder (https://alsocoder.com)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": ["dist", "CHANGELOG.md", "README.md"],
+  "sideEffects": ["*.css"],
+  "scripts": {
+    "build:deps": "npm run build --prefix ../ApnaTable && npm run build --prefix ../ApnaForm && npm run build --prefix ../ApnaModal && npm run build --prefix ../ApnaToast",
+    "build:local": "npm run build:deps && npm run build",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "@alsocoder/apna-panel": "^0.1.0",
+    "react-router-dom": ">=6"
+  },
+  "peerDependenciesMeta": {
+    "@alsocoder/apna-panel": { "optional": true },
+    "react-router-dom": { "optional": true }
+  },
+  "dependencies": {
+    "@alsocoder/apna-form": "^0.1.1",
+    "@alsocoder/apna-modal": "^0.1.2",
+    "@alsocoder/apna-panel": "^0.1.0",
+    "@alsocoder/apna-table": "^0.1.2",
+    "@alsocoder/apna-toast": "^0.1.1",
+    "clsx": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.3",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2"
+  },
+  "overrides": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6"
+  }
+}
